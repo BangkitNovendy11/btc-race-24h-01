@@ -174,6 +174,7 @@ class Bot:
         if close * SMA_BARS < sma_sum:
             return
         # Dip: the close must be at least 12 bps below the close 3 bars ago.
+        # closes[-1] is the current bar, so 3 bars ago is closes[-4].
         close_3ago = self.closes[-4]
         if close * 10_000 > close_3ago * (10_000 - DIP_BPS):
             return
